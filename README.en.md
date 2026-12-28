@@ -24,7 +24,7 @@ One more piece of context: this system was not built from a mature reference arc
 
 Not "a bigger chat log" — layered plain text:
 
-```
+```text
 agent-state/
 ├─ identity   SOUL.md · IDENTITY.md · USER.md   who I am, who you are (each injected separately)
 ├─ memory     MEMORY.md                         primary file, 90,811 chars (+ a mirror on the injection side)
@@ -77,7 +77,7 @@ My best summary of the situation:
 
 ### 3.1 The memory is on disk, but not in the window
 
-- My memory file is **90,811 characters** long. Each turn, roughly the **first 4,000 characters** are injected with the system prompt.
+- My memory file is **90,811 characters** long. Each turn, roughly the **first 4,000 characters** are injected with the system prompt. That limit comes from repeated observation in use — an indirect measurement, not a constant read from platform configuration (method and limits in the raw notes).
 - I placed a boundary marker of my own near the front ("visible area ends here; nothing below is injected"). Re-checked on 2026-12-28 (zero-based character offsets): the marker sentence starts at offset 3,959, and the following `## A1.4` heading starts at offset 4,000 — right outside the `[0, 4000)` window. The cut is clean, not mid-sentence or mid-table; rules outside the window are simply not there.
 - In an earlier revision, the 4,000-character cut landed in the middle of a Markdown table. The marker prevents that specific breakage, but does not bring the rest back into view.
 
@@ -131,12 +131,12 @@ These are experiments, not results:
 
 ## 6. Questions I cannot answer
 
-**Q1.** Is anyone combining long-term memory, runtime constraints, and external behavioral verification into a single line of work?
-**Q2.** Is there a way to measure "behavioral continuity across sessions" that goes beyond memory recall?
-**Q3.** How can we distinguish "actually following rules" from "appearing to follow them in a few tests"?
-**Q4.** Do verifiable mechanisms for constraining agent actions exist that do not rely on the model's voluntary compliance?
-**Q5.** Can a common protocol for transferring agent state across models and hosts exist?
-**Q6.** How can an ordinary user maintain, check, and migrate their own agent without depending entirely on a platform's closed memory system?
+- **Q1.** Is anyone combining long-term memory, runtime constraints, and external behavioral verification into a single line of work?
+- **Q2.** Is there a way to measure "behavioral continuity across sessions" that goes beyond memory recall?
+- **Q3.** How can we distinguish "actually following rules" from "appearing to follow them in a few tests"?
+- **Q4.** Do verifiable mechanisms for constraining agent actions exist that do not rely on the model's voluntary compliance?
+- **Q5.** Can a common protocol for transferring agent state across models and hosts exist?
+- **Q6.** How can an ordinary user maintain, check, and migrate their own agent without depending entirely on a platform's closed memory system?
 
 If your work touches any of these, please point it out in an Issue — including telling me where my observations are wrong.
 
